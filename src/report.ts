@@ -24,7 +24,7 @@ export function reportHtml(all: Log[], hormones: HormoneResult[], from: string, 
   const days = [...new Set(logs.map(l => localDate(new Date(l.at))))];
   const dayWorst = (d: string) => Math.max(...logs.filter(l => localDate(new Date(l.at)) === d).map(worst));
   const bleedDays = days.filter(d => logs.some(l => localDate(new Date(l.at)) === d && isBleeding(l.bleeding)));
-  const crampNoBlood = logs.filter(l => l.feelings.includes('Cramping') && !isBleeding(l.bleeding)).length;
+  const crampNoBlood = logs.filter(l => l.feelings.includes('Cramps') && !isBleeding(l.bleeding)).length;
   const areas = tally(logs.flatMap(l => [...new Set(l.pins.map(describePin))]));
   const areaAvg = (a: string) => {
     const lv = logs.flatMap(l => l.pins.filter(p => describePin(p) === a).map(p => p.level));
@@ -53,7 +53,8 @@ table{border-collapse:collapse;width:100%}td,th{border:1px solid #e2dde1;padding
 <span class="k"><b>${days.filter(d => dayWorst(d) >= 4).length}</b>days with pain 4+/10</span>
 <span class="k"><b>${days.filter(d => dayWorst(d) >= 7).length}</b>days with pain 7+/10</span>
 <span class="k"><b>${bleedDays.length}</b>days with bleeding</span>
-<span class="k"><b>${crampNoBlood}</b>check-ins with cramping and no bleeding</span>
+<span class="k"><b>${crampNoBlood}</b>check-ins with cramps and no bleeding</span>
+<span class="k"><b>${logs.filter(l => l.feelings.includes('Feeling fine')).length}</b>check-ins feeling fine</span>
 <p><b>Most logged:</b> ${list(tally(logs.flatMap(l => l.feelings)).slice(0, 10))}</p>
 <h2>Where it hurts</h2>
 <div class="bodies">${bodyPanel(logs, 'front')}${bodyPanel(logs, 'back')}

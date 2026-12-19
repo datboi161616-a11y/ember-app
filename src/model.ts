@@ -19,17 +19,20 @@ export type Log = {
 export type HormoneResult = { id: string; date: string; source: string; values: Record<string, number> };
 export type Settings = { reminders: boolean; times: string[]; birthControl: string };
 
-export const FEELINGS: { group: string; items: string[] }[] = [
-  { group: 'Pain', items: ['Cramping', 'Sharp / stabbing', 'Aching', 'Burning', 'Pressure', 'Back pain', 'Leg pain', 'Pain pooping', 'Pain peeing', 'Pain during / after sex'] },
-  { group: 'Body', items: ['Bloated', 'Nauseous', 'Diarrhea', 'Constipated', 'Headache', 'Dizzy', 'Exhausted', 'Hot / chills'] },
-  { group: 'Mind', items: ['Anxious', 'Low mood', 'Irritable', 'Foggy', 'Feeling fine'] },
+export const FINE = 'Feeling fine';
+export const MAIN_SYMPTOMS: { name: string; icon: string }[] = [
+  { name: 'Cramps', icon: 'cramps' }, { name: 'Bloating', icon: 'bloat' }, { name: 'Fatigue', icon: 'fatigue' },
+  { name: 'Nausea', icon: 'nausea' }, { name: 'Headache', icon: 'head' }, { name: 'Back pain', icon: 'spine' },
+  { name: 'Pain pooping', icon: 'bowel' }, { name: 'Pain peeing', icon: 'pee' },
 ];
+export const MORE_SYMPTOMS = ['Sharp / stabbing pain', 'Burning', 'Pressure', 'Leg pain', 'Pain during / after sex',
+  'Diarrhea', 'Constipated', 'Dizzy', 'Hot / chills', 'Anxious', 'Low mood', 'Irritable', 'Brain fog'];
 export const BLEEDING = ['None', 'Spotting', 'Light', 'Medium', 'Heavy', 'Flooding'];
 export const COLORS: { name: string; hex: string }[] = [
   { name: 'Bright red', hex: '#e3243b' }, { name: 'Dark red', hex: '#8e1225' }, { name: 'Brown', hex: '#6b3a24' },
-  { name: 'Pink', hex: '#f08aa4' }, { name: 'Almost black', hex: '#2a0b10' }, { name: 'Not sure', hex: '' },
+  { name: 'Pink', hex: '#f08aa4' }, { name: 'Very dark', hex: '#2a0b10' }, { name: 'Not sure', hex: '' },
 ];
-export const TEXTURES = ['Thin / watery', 'Normal', 'Thick', 'Small clots', 'Clots bigger than a quarter', 'Mucus-like'];
+export const TEXTURES = ['Thin', 'Normal', 'Thick', 'Clots'];
 export const PIN_FEELS = ['Sharp', 'Stabbing', 'Cramping', 'Burning', 'Dull', 'Throbbing', 'Pulling'];
 export const HAPPENINGS = ['Took medicine', 'Heat pad', 'Rested', 'Exercised', 'Had sex', 'Big meal', 'Alcohol', 'Caffeine', 'Stressed', 'Slept badly', 'Bowel movement'];
 export const HORMONES: { key: string; label: string; unit: string }[] = [
@@ -52,6 +55,7 @@ export const newLog = (): Log => ({
   id: uid(), at: new Date().toISOString(), feelings: [], other: '', bleeding: '', color: '', texture: [], pins: [],
   pain: 0, happenings: [], meds: '', helped: '', note: '',
 });
+export const isFine = (l: Log) => l.feelings.includes(FINE);
 export const isBleeding = (b: string) => b !== '' && b !== 'None';
 export const worst = (log: Log) => Math.max(log.pain, ...log.pins.map(p => p.level));
 export const timeLabel = (hhmm: string) => {

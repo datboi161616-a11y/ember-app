@@ -34,11 +34,11 @@ test('backup round trip and merge', () => {
 test('csv escapes quotes', () => assert.ok(csv([{ ...newLog(), note: 'said "ow"' }]).includes('"said ""ow"""')));
 test('report escapes and counts cramping without blood', () => {
   const now = new Date();
-  const l = { ...newLog(), at: now.toISOString(), feelings: ['Cramping'], bleeding: 'None', note: '<script>' };
+  const l = { ...newLog(), at: now.toISOString(), feelings: ['Cramps'], bleeding: 'None', note: '<script>' };
   const d = now.toISOString().slice(0, 10);
   const html = reportHtml([l], [], '2000-01-01', '2100-01-01', '');
   assert.ok(html.includes('&lt;script&gt;'));
-  assert.ok(/<b>1<\/b>check-ins with cramping/.test(html));
+  assert.ok(/<b>1<\/b>check-ins with cramps/.test(html));
   assert.ok(d.length === 10);
 });
 test('helpers', () => {
