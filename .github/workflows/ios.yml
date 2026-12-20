@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
 permissions:
-  contents: read
+  contents: write
 jobs:
   build:
     runs-on: macos-latest
@@ -43,6 +43,14 @@ jobs:
           name: Ember-Sideloadly
           path: output/Ember-unsigned.ipa
           retention-days: 7
+      - name: Publish IPA to the builds branch (easy download, no expiry)
+        run: |
+          set -euo pipefail
+          mkdir pub && cp output/Ember-unsigned.ipa pub/ && cd pub
+          git init -q -b builds
+          git -c user.name="ci" -c user.email="ci@users.noreply.github.com" add Ember-unsigned.ipa
+          git -c user.name="ci" -c user.email="ci@users.noreply.github.com" commit -qm "Build ${GITHUB_SHA::7}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" builds
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
