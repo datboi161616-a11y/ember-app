@@ -195,17 +195,16 @@ export default function LogFlow({ initial, onSave, onClose }: { initial: Log; on
       </View>
       <View style={s.group}>{rows.map(([icon, bg, k, v, jump], n) => <Pressable key={k} onPress={() => setI(steps.indexOf(jump))} style={s.row}>
         <View style={[s.sq, { backgroundColor: bg }]}><Icon name={icon} size={17} color="#fff" /></View>
-        <View style={[s.rowBody, n === rows.length - 1 && { borderBottomWidth: 1, borderColor: C.sep }]}>
+        <View style={[s.rowBody, n === rows.length - 1 && { borderBottomWidth: 0 }]}>
           <Text style={s.rowTitle}>{k}</Text><Text style={s.rowSub} numberOfLines={2}>{v}</Text>
         </View>
         <Icon name="chev" size={18} color={C.t3} />
       </Pressable>)}
-        <View style={s.row}>
-          <View style={[s.sq, { backgroundColor: '#5a5a66' }]}><Icon name="note" size={17} color="#fff" /></View>
-          <TextInput value={log.note} onChangeText={note => patch({ note })} placeholder="Add a note" placeholderTextColor={C.t3}
-            multiline style={[s.rowTitle, { flex: 1, paddingVertical: 16 }]} />
-        </View>
       </View>
+      <Text style={[s.section, { marginTop: 20 }]}>Anything else?</Text>
+      <TextInput value={log.note} onChangeText={note => patch({ note })} accessibilityLabel="Notes"
+        placeholder="Something we didn't ask about? Describe it here." placeholderTextColor={C.t3}
+        multiline style={s.notes} />
     </>;
   }
 
@@ -250,6 +249,7 @@ const s = StyleSheet.create({
   pillText: { color: C.t2, fontSize: 15, fontWeight: '500' },
   link: { alignItems: 'center', paddingVertical: 14 },
   linkText: { color: C.accent, fontSize: 16, fontWeight: '600' },
+  notes: { backgroundColor: C.s1, borderRadius: 16, color: C.text, paddingHorizontal: 16, paddingTop: 14, paddingBottom: 14, fontSize: 16, lineHeight: 22, minHeight: 110, textAlignVertical: 'top' },
   input: { backgroundColor: C.s1, borderRadius: 14, color: C.text, paddingHorizontal: 14, paddingVertical: 14, fontSize: 16, marginTop: 12 },
   swatchWrap: { alignItems: 'center', gap: 8, paddingVertical: 8 },
   swatchRing: { width: 66, height: 66, borderRadius: 33, borderWidth: 2.5, borderColor: 'transparent', alignItems: 'center', justifyContent: 'center' },
